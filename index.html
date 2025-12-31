@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>chi tsaor dyalmerakchi</title>
+
+  <style>
+    /* RESET ET FONTS */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    /* FOND AVEC IMAGE + OVERLAY */
+    body {
+      background: url('image.idris.jpeg') no-repeat center center fixed;
+      background-size: cover; /* couvre tout l'écran */
+      min-height: 100vh;
+      margin: 0;
+      color: rgb(33, 30, 30);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+
+    /* CADRE DU TEXTE PRINCIPAL */
+    .main-text {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      padding: 30px 20px;
+      border-radius: 20px;
+      max-width: 400px;
+      width: 90%;
+      text-align: left; /* texte à gauche */
+      margin-bottom: 30px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      color: #fff;
+    }
+
+    .main-text h1 {
+      font-size: 1.8rem;
+      line-height: 1.4;
+      background: linear-gradient(90deg, #0d00ff, #22C55E);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* PAGES */
+    .page {
+      display: none;
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+      width: 100%;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    /* PAGE 1 - BOX */
+    .box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px 30px;
+      border-radius: 25px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      font-size: 18px;
+      border-radius: 15px;
+      border: none;
+      text-align: center;
+      margin-top: 15px;
+      outline: none;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 15px;
+      font-size: 18px;
+      border-radius: 30px;
+      border: none;
+      background: linear-gradient(90deg, #00e6e6, #00b3b3);
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #00b3b3, #00e6e6);
+    }
+
+    /* PAGE 2 - SUCCESS IMAGE */
+    .success {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .success img {
+      width: 400px;      
+      height: 300px;     
+      object-fit: cover; 
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    @media(max-width:600px){
+      .main-text h1 {
+        font-size: 1.2rem;
+      }
+      .box h1 {
+        font-size: 1.5rem;
+      }
+      button {
+        font-size: 16px;
+      }
+      .success img {
+        width: 80%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <!-- TEXTE PRINCIPAL DANS UN CADRE -->
+  <div class="main-text">
+    <h1>kteb l code hna o 5dem dakchi<br>li 3titek ma t5afch <br>code = (256*72)-69</h1>
+  </div>
+
+  <!-- PAGE 1 -->
+  <div class="page active" id="page1">
+    <div class="box">
+      <h1>🔐 dir code </h1>
+      <input type="text" id="code" placeholder="dir code hna">
+      <button onclick="verifier()">sir jereb</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <div class="success">
+      <img src="ras merakchi.jpg" alt="Bravo">
+    </div>
+  </div>
+
+  <script>
+    function verifier() {
+      const valeur = document.getElementById("code").value;
+      if(valeur === "18363") {
+        document.getElementById("page1").classList.remove("active");
+        document.querySelector('.main-text').style.display = 'none'; // cacher le texte principal
+        document.getElementById("page2").classList.add("active");
+      } else {
+        alert("5ata ya 7mar ❌");
+      }
+    }
+  </script>
+</body>
+</html>
